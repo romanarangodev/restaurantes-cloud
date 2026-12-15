@@ -1,0 +1,19 @@
+ion-item {
+  box-shadow: none;
+  --background: #fff;
+}
+
+ion-list {
+  ion-input,
+  ion-textarea {
+    font-size: var(--font-size-medium);
+    border: solid 1px var(--app-border);
+    margin-bottom: 5px;
+    border-radius: 10px;
+    padding-left: 3px;
+  }
+}
+.error {
+  font-size: var(--font-size-small);
+  color: var(--app-text-muted);
+}

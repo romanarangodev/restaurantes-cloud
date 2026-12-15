@@ -1,0 +1,116 @@
+ion-header {
+  //--background: transparent;
+  /* background-image: url("/assets/imgs/fondo.jpg") !important;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat; */
+  ion-toolbar {
+    --background: url("https://itisacv.com.mx/clientes/menulive/assets/imgs/fondo.jpg")
+      center / cover no-repeat;
+    //background-size: contain;
+    //background-position: left;
+    //background-repeat: no-repeat;
+    --padding-top: 40px !important;
+    --padding-bottom: 40px !important;
+    border-bottom: 1px solid var(--ion-color-primary);
+    ion-item {
+      --background: transparent;
+
+      ion-avatar {
+        height: 6.5rem;
+        width: 6.5rem;
+        border: 4px solid var(--ion-color-light);
+      }
+      ion-label {
+        font-size: 1.5rem;
+        font-weight: bold;
+        //color: #000;
+        width: auto;
+        letter-spacing: 0.5px;
+        color: white !important;
+        p {
+          margin-top: 2px;
+          font-size: 1rem;
+          font-weight: normal;
+          color: white !important;
+        }
+      }
+      ion-icon {
+        //position: absolute;
+        //right: -20px;
+        font-weight: normal;
+        font-size: 35px;
+        color: var(--app-text-muted) !important;
+      }
+    }
+  }
+}
+
+ion-segment {
+  --background: var(--app-background);
+  margin: 3px 0px;
+  height: 60px;
+  ion-label {
+    font-size: var(--font-size-medium);
+    color: var(--app-text);
+    p {
+      color: #fff;
+      font-size: var(--font-size-small);
+    }
+  }
+}
+
+ion-segment-button::part(indicator-background) {
+  background: var(--ion-color-secondary);
+}
+
+/* Material Design styles */
+ion-segment-button.md::part(native) {
+  color: #000;
+}
+ion-segment-button.md:not(.segment-button-checked)::part(native) {
+  border: 1px solid var(--ion-color-secondary);
+  border-radius: 8px;
+}
+
+.segment-button-checked.md::part(native) {
+  color: var(--ion-color-secondary);
+}
+
+ion-segment-button.md::part(indicator-background) {
+  height: 4px;
+}
+
+/* iOS styles */
+ion-segment-button.ios::part(native) {
+  color: var(--ion-color-secondary);
+}
+
+ion-segment-button.ios:not(.segment-button-checked)::part(native) {
+  //border: 0.1px solid #ead8c9;
+  border: 1px solid var(--ion-color-secondary);
+  border-radius: 8px;
+}
+
+.segment-button-checked.ios::part(native) {
+  color: #fff;
+}
+
+ion-segment-button.ios::part(indicator-background) {
+  border-radius: 5px;
+}
+
+ion-segment-button.ios.segment-button-checked ion-label,
+ion-segment-button.ios.segment-button-checked ion-label p {
+  color: #fff;
+}
+
+/* .titulo-menu {
+  font-family: "GreatVibes", cursive;
+  font-size: 35px;
+} */
+
+ion-spinner {
+  width: 50px;
+  height: 50px;
+}

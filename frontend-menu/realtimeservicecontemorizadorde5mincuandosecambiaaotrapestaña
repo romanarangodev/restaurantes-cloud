@@ -1,0 +1,272 @@
+import { Injectable } from '@angular/core';
+import Echo from 'laravel-echo';
+import Pusher from 'pusher-js';
+import { Subject } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class RealtimeService {
+  private echo: Echo<'pusher'>;
+
+  private menuUpdatedSubject = new Subject<void>();
+
+  menuUpdated$ = this.menuUpdatedSubject.asObservable();
+
+  // Temporizador de inactividad
+  private inactivityTimer: ReturnType<typeof setTimeout> | null = null;
+
+  // 5 minutos
+  private readonly INACTIVITY_TIME = 5 * 60 * 1000;
+
+  // Para saber si nosotros desconectamos Pusher
+  private disconnectedByInactivity = false;
+
+  // Guardamos la función para poder remover el listener
+  private visibilityHandler = () => {
+    this.onVisibilityChange();
+  };
+
+  constructor() {
+    (window as any).Pusher = Pusher;
+
+    this.echo = new Echo({
+      broadcaster: 'pusher',
+      key: '31f76d26b24a4f17a7fe',
+      cluster: 'us2',
+      forceTLS: true,
+    });
+
+    // Escuchar actualizaciones del menú
+    this.escucharMenus();
+
+    // Detectar cuando la pestaña deja de estar visible
+    document.addEventListener('visibilitychange', this.visibilityHandler);
+  }
+
+  private escucharMenus() {
+    this.echo.channel('menus').listen('.menu.updated', () => {
+      console.log('Pusher: menú actualizado');
+
+      this.menuUpdatedSubject.next();
+    });
+  }
+
+  /**
+   * Se ejecuta cuando la pestaña cambia
+   * entre visible y oculta.
+   */
+  private onVisibilityChange() {
+    if (document.visibilityState === 'hidden') {
+      console.log('Página oculta. Iniciando temporizador de 5 minutos...');
+
+      this.iniciarTemporizador();
+    } else {
+      console.log('Página visible.');
+
+      // Si regresó antes de los 5 minutos,
+      // cancelamos el temporizador.
+      this.cancelarTemporizador();
+
+      // Si Pusher fue desconectado por inactividad,
+      // volvemos a conectarlo.
+      if (this.disconnectedByInactivity) {
+        console.log('Reconectando Pusher...');
+
+        this.conectarPusher();
+
+        this.disconnectedByInactivity = false;
+
+        // Al haber estado desconectado, pudo perder
+        // alguna actualización del menú.
+        this.menuUpdatedSubject.next();
+      }
+    }
+  }
+
+  /**
+   * Inicia el temporizador de 5 minutos.
+   */
+  private iniciarTemporizador() {
+    // Evitamos crear varios temporizadores.
+    this.cancelarTemporizador();
+
+    this.inactivityTimer = setTimeout(() => {
+      // Verificamos nuevamente que la página
+      // siga estando oculta.
+      if (document.visibilityState === 'hidden') {
+        console.log('5 minutos de inactividad. Desconectando Pusher...');
+
+        this.desconectarPusher();
+
+        this.disconnectedByInactivity = true;
+      }
+    }, this.INACTIVITY_TIME);
+  }
+
+  /**
+   * Cancela el temporizador.
+   */
+  private cancelarTemporizador() {
+    if (this.inactivityTimer !== null) {
+      clearTimeout(this.inactivityTimer);
+
+      this.inactivityTimer = null;
+    }
+  }
+
+  /**
+   * Obtiene la instancia de Pusher utilizada por Echo.
+   */
+  private getPusher(): Pusher | null {
+    return (this.echo.connector as any).pusher ?? null;
+  }
+
+  /**
+   * Desconecta Pusher.
+   */
+  private desconectarPusher() {
+    const pusher = this.getPusher();
+
+    if (!pusher) {
+      return;
+    }
+
+    if (pusher.connection.state !== 'disconnected') {
+      pusher.disconnect();
+
+      console.log('Pusher desconectado.');
+    }
+  }
+
+  /**
+   * Reconecta Pusher.
+   */
+  private conectarPusher() {
+    const pusher = this.getPusher();
+
+    if (!pusher) {
+      return;
+    }
+
+    if (pusher.connection.state === 'disconnected') {
+      pusher.connect();
+
+      console.log('Pusher reconectando...');
+    }
+  }
+
+  /**
+   * Limpieza del servicio.
+   */
+  ngOnDestroy() {
+    this.cancelarTemporizador();
+
+    document.removeEventListener('visibilitychange', this.visibilityHandler);
+
+    this.desconectarPusher();
+  }
+  //inicia segunda version sin temporizador
+
+  //termina segunda version
+}
+
+//segunda version sin timer
+/* private echo: Echo<'pusher'>;
+
+  private menuUpdatedSubject = new Subject<void>();
+
+  menuUpdated$ = this.menuUpdatedSubject.asObservable();
+
+  constructor() {
+    (window as any).Pusher = Pusher;
+
+    this.echo = new Echo({
+      broadcaster: 'pusher',
+      key: '31f76d26b24a4f17a7fe',
+      cluster: 'us2',
+      forceTLS: true,
+    });
+
+    this.escucharMenus();
+
+    this.configurarVisibilidad();
+  }
+
+  escucharMenus() {
+    this.echo.channel('menus').listen('.menu.updated', () => {
+      console.log('Pusher: menú actualizado');
+
+      this.menuUpdatedSubject.next();
+    });
+  }
+
+  private configurarVisibilidad() {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        console.log('Pestaña en segundo plano');
+
+        // Desconectar Pusher
+        this.desconectarPusher();
+      } else {
+        console.log('Pestaña activa');
+
+        // Volver a conectar Pusher
+        this.conectarPusher();
+
+        // Al volver, avisamos que debemos
+        // comprobar nuevamente el estado del menú.
+        this.menuUpdatedSubject.next();
+      }
+    });
+  }
+
+  private desconectarPusher() {
+    const pusher = (this.echo.connector as any).pusher;
+
+    if (pusher) {
+      pusher.disconnect();
+
+      console.log('Pusher desconectado');
+    }
+  }
+
+  private conectarPusher() {
+    const pusher = (this.echo.connector as any).pusher;
+
+    if (pusher) {
+      pusher.connect();
+
+      console.log('Pusher conectado');
+    }
+  } */
+
+//termina segunda version sin timer
+
+/* private echo: Echo<'pusher'>;
+
+  private menuUpdatedSubject = new Subject<void>();
+
+  menuUpdated$ = this.menuUpdatedSubject.asObservable();
+
+  constructor() {
+    (window as any).Pusher = Pusher;
+
+    this.echo = new Echo({
+      broadcaster: 'pusher',
+      key: '31f76d26b24a4f17a7fe',
+      cluster: 'us2',
+      forceTLS: true,
+    });
+
+    this.escucharMenus();
+  }
+
+  escucharMenus() {
+    this.echo.channel('menus').listen('.menu.updated', () => {
+      console.log('Pusher: menú actualizado');
+
+      this.menuUpdatedSubject.next();
+    });
+  } */
+

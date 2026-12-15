@@ -1,0 +1,227 @@
+<ion-header [translucent]="false" color="primary">
+  <ion-toolbar>
+    <ion-title>{{menu()?.tipo}}</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-row>
+    <ion-col
+      sizeXs="12"
+      sizeSm="12"
+      sizeMd="6"
+      pushMd="3"
+      sizeLg="6"
+      pushLg="3"
+      sizeXl="6"
+    >
+      <!-- 1. El segmento mantiene su enlace bidireccional -->
+      <ion-segment
+        [(ngModel)]="seccionSeleccionada"
+        (ionChange)="onSegmentChange($event)"
+      >
+        @for (seccion of menu()?.secciones; track seccion.id) {
+        <!-- El value guardará el string en minúsculas -->
+        <ion-segment-button [value]="seccion.titulo.toLowerCase()">
+          <ion-label>{{ seccion.titulo }}</ion-label>
+        </ion-segment-button>
+        }
+      </ion-segment>
+
+      <!-- 2. Reemplazamos ion-segment-view por un contenedor común -->
+      <div class="ion-padding-vertical">
+        @for (seccion of menu()?.secciones; track seccion.id) {
+
+        <!-- CONDICIÓN CLAVE: Solo renderiza la sección que coincide con el botón activo -->
+        @if (seccionSeleccionada === seccion.titulo.toLowerCase()) { @if
+        (seccion.items.length <= 0) {
+        <div class="ion-padding-horizontal">
+          Da clic en el botón con el símbolo de +, para empezar a agregar
+          elementos a la
+          <ion-text color="primary"> sección: {{ seccion.titulo }} </ion-text>
+          del menú de desayunos del día.
+        </div>
+        } @else {
+        <ion-list>
+          @for (item of seccion.items; track item.id) {
+          <ion-item-sliding>
+            <ion-item-options side="start">
+              <ion-item-option
+                color="danger"
+                (click)="quitarItem(item.id)"
+                expandable
+              >
+                <ion-icon slot="icon-only" name="trash"></ion-icon>
+              </ion-item-option>
+            </ion-item-options>
+
+            <ion-item lines="inset">
+              @if (item.precio && item.precio > 0) {
+              <ion-chip slot="end" color="primary">
+                ${{ item.precio | number: ".2" }}
+              </ion-chip>
+              }
+
+              <div class="unread-indicator-wrapper" slot="start">
+                <div class="unread-indicator2"></div>
+              </div>
+              <ion-label>
+                {{ item.nombre }} @if (item.descripcion) {
+                <p>{{ item.descripcion }}</p>
+                }
+              </ion-label>
+            </ion-item>
+          </ion-item-sliding>
+          }
+        </ion-list>
+        } } }
+      </div>
+
+      <!-- <ion-segment-button value="incluye" content-id="incluye">
+          <ion-label>Incluye</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="guisados" content-id="guisados">
+          <ion-label>Guisados</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="extras" content-id="extras">
+          <ion-label>Extras</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+
+      <ion-segment-view swipeGesture="false">
+        <ion-segment-content class="ion-padding-vertical" id="incluye">
+          @if(itemsIncluye().length<=0) {
+          <div class="ion-padding-horizontal">
+            Da clic en el botón con el simbolo de +, para empezar a agregar
+            elementos a la
+            <ion-text color="primary"> sección: incluye </ion-text> del menú de
+            desayunos del día
+          </div>
+          } @else{ @for (item of itemsIncluye(); track item.id; let idx =
+          $index) {
+          <ion-list>
+            <ion-item-sliding>
+              <ion-item-options side="start">
+                <ion-item-option
+                  color="danger"
+                  (click)="quitarItem(idx)"
+                  expandable
+                >
+                  <ion-icon slot="icon-only" name="trash"></ion-icon>
+                </ion-item-option>
+              </ion-item-options>
+              <ion-item lines="inset">
+                @if (item.precio) {
+                <ion-chip slot="end" color="primary"
+                  >${{ item.precio | number: ".2" }}</ion-chip
+                >
+                }
+
+                <div class="unread-indicator-wrapper" slot="start">
+                  <div class="unread-indicator2"></div>
+                </div>
+                <ion-label
+                  >{{ item.nombre }} @if (item.descripcion) {
+                  <p>{{ item.descripcion }}</p>
+                  }
+                </ion-label>
+              </ion-item>
+            </ion-item-sliding>
+          </ion-list>
+          } }
+        </ion-segment-content>
+        <ion-segment-content class="ion-padding-vertical" id="guisados">
+          @if(itemsGuisados().length<=0) {
+          <div class="ion-padding-horizontal">
+            Da clic en el botón con el simbolo de +, para empezar a agregar
+            elementos a la
+            <ion-text color="primary"> sección: guisados </ion-text> del menú de
+            desayunos del día
+          </div>
+          } @else{ @for (item of itemsGuisados(); track item.id; let idx =
+          $index) {
+          <ion-list>
+            <ion-item-sliding>
+              <ion-item-options side="start">
+                <ion-item-option
+                  color="danger"
+                  (click)="quitarItem(idx)"
+                  expandable
+                >
+                  <ion-icon slot="icon-only" name="trash"></ion-icon>
+                </ion-item-option>
+              </ion-item-options>
+              <ion-item lines="inset">
+                @if (item.precio) {
+                <ion-chip slot="end" color="primary"
+                  >${{ item.precio | number: ".2" }}</ion-chip
+                >
+                }
+
+                <div class="unread-indicator-wrapper" slot="start">
+                  <div class="unread-indicator2"></div>
+                </div>
+                <ion-label
+                  >{{ item.nombre }} @if (item.descripcion) {
+                  <p>{{ item.descripcion }}</p>
+                  }
+                </ion-label>
+              </ion-item>
+            </ion-item-sliding>
+          </ion-list>
+          } }
+        </ion-segment-content>
+        <ion-segment-content class="ion-padding-vertical" id="extras">
+          @if(itemsExtras().length<=0) {
+          <div class="ion-padding-horizontal">
+            Da clic en el botón con el simbolo de +, para empezar a agregar
+            elementos a la
+            <ion-text color="primary"> sección: extras </ion-text> del menú de
+            desayunos del día
+          </div>
+          } @else{ @for (item of itemsExtras(); track item.id; let idx = $index)
+          {
+          <ion-list>
+            <ion-item-sliding>
+              <ion-item-options side="start">
+                <ion-item-option
+                  color="danger"
+                  (click)="quitarItem(idx)"
+                  expandable
+                >
+                  <ion-icon slot="icon-only" name="trash"></ion-icon>
+                </ion-item-option>
+              </ion-item-options>
+              <ion-item lines="inset">
+                @if (item.precio) {
+                <ion-chip slot="end" color="primary"
+                  >${{ item.precio | number: ".2" }}</ion-chip
+                >
+                }
+
+                <div class="unread-indicator-wrapper" slot="start">
+                  <div class="unread-indicator2"></div>
+                </div>
+                <ion-label
+                  >{{ item.nombre }} @if (item.descripcion) {
+                  <p>{{ item.descripcion }}</p>
+                  }
+                </ion-label>
+              </ion-item>
+            </ion-item-sliding>
+          </ion-list>
+          } }
+        </ion-segment-content>
+      </ion-segment-view> -->
+    </ion-col>
+  </ion-row>
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="agregarEnSeccion()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

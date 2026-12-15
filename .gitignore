@@ -1,0 +1,41 @@
+# Dependencias
+node_modules/
+vendor/
+
+# Compilaciones
+www/
+dist/
+.angular/
+coverage/
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+.env.compose.local
+!.env.compose.example
+
+# Bases de datos y respaldos
+*.sql
+*.sqlite
+*.sqlite3
+*.dump
+
+# Archivos temporales
+*.log
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Laravel
+**/storage/logs/*
+**/storage/framework/cache/*
+**/storage/framework/sessions/*
+**/storage/framework/views/*
+**/bootstrap/cache/*.php
+
+# Claves y certificados privados
+*.pem
+*.key

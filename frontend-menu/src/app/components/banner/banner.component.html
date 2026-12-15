@@ -1,0 +1,22 @@
+<ion-row>
+  <ion-col size="12">
+    <div>
+      <swiper-container
+        [slidesPerView]="1"
+        [spaceBetween]="20"
+        initial-slide="0"
+        centered-slides="true"
+        ,
+        autoplay="true"
+        ,
+        [pagination]="{ clickable: true, dynamicBullets: true }"
+      >
+        @for (image of bannerImages; track $index) {
+          <swiper-slide>
+            <img [src]="image?.banner" alt="" />
+          </swiper-slide>
+        }
+      </swiper-container>
+    </div>
+  </ion-col>
+</ion-row>

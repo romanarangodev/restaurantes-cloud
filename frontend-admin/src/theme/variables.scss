@@ -1,0 +1,57 @@
+// For information on how to create your own theme, please refer to:
+// https://ionicframework.com/docs/theming/
+
+:root {
+  /** Colores principales */
+  --ion-color-primary: #e76f51;
+  --ion-color-primary-rgb: 231, 111, 81;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #cb6247;
+  --ion-color-primary-tint: #e97d62;
+
+  /** Colores secundarios */
+  --ion-color-secondary: #6b7a40;
+  --ion-color-secondary-rgb: 107, 122, 64;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #5e6b38;
+  --ion-color-secondary-tint: #7a874d;
+
+  /** Colores terciarios */
+  --ion-color-tertiary: #fff4e6;
+  --ion-color-tertiary-rgb: 255, 244, 230;
+  --ion-color-tertiary-contrast: #292524;
+  --ion-color-tertiary-contrast-rgb: 41, 37, 36;
+  --ion-color-tertiary-shade: #e0d7ca;
+  --ion-color-tertiary-tint: #fff5e9;
+  /* Font Sizes */
+  --font-size-small: 0.8rem; /* 12.8px */
+  --font-size-medium: 0.9rem; /* 14.4px */
+  --font-size-title: 1rem; /* 14.4px */
+  --font-size-large: 1.125rem; /* 18px */
+  --font-size-x-large: 1.4rem;
+
+  /* Spacing Sizes */
+  --spacing-small: 0.5rem; /* 8px */
+  --spacing-medium: 1rem; /* 16px */
+  --spacing-large: 1.5rem; /* 24px */
+
+  /* Button Sizes */
+  --button-height-small: 2.25rem; /* 36px */
+  --button-height-medium: 3rem; /* 48px */
+  --button-height-large: 3.75rem; /* 60px */
+
+  /* Icon Sizes */
+  --icon-size-x-small: 0.8rem;
+  --icon-size-m-small: 1.1rem;
+  --icon-size-small: 1.25rem; /* 20px */
+  --icon-size-medium: 1.5rem; /* 24px */
+  --icon-size-large: 2rem; /* 32px */
+
+  /** Colores personalizados */
+  --app-background: #fffcf7;
+  --app-text: #292524;
+  --app-text-muted: #78716c;
+  --app-border: #e7ded2;
+}

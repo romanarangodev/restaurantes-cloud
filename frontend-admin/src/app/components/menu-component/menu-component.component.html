@@ -1,0 +1,48 @@
+<div>
+  <!-- Contenido de entradas -->
+  <ion-list lines="full">
+    <ion-row>
+      <ion-col size="12" class="ion-padding-top">
+        <div class="ion-text-center">
+          <ion-text color="secondary"
+            ><p>------------- o0o -------------</p>
+          </ion-text>
+          @if (menu().tipo === "Desayunos") {
+            <ion-text> MENÚ DESAYUNOS DEL DÍA </ion-text>
+          } @else {
+            <ion-text> MENÚ COMIDAS DEL DÍA </ion-text>
+          }
+
+          <ion-text color="secondary"
+            ><p>------------- o0o -------------</p>
+          </ion-text>
+        </div>
+      </ion-col>
+    </ion-row>
+
+    @for (seccion of menu().secciones; track seccion.titulo) {
+      <ion-item lines="none" color="primary">
+        <ion-label class="ion-text-center">{{ seccion.titulo }}</ion-label>
+      </ion-item>
+      @for (item of seccion.items; track item.id) {
+        <ion-item lines="inset">
+          @if (item.precio && item.precio > 0) {
+            <ion-chip slot="end" color="primary"
+              >${{ item.precio | number: ".2" }}</ion-chip
+            >
+          }
+
+          <div class="unread-indicator-wrapper" slot="start">
+            <div class="unread-indicator2"></div>
+          </div>
+          <ion-label
+            >{{ item.nombre }}
+            @if (item.descripcion) {
+              <p>{{ item.descripcion }}</p>
+            }
+          </ion-label>
+        </ion-item>
+      }
+    }
+  </ion-list>
+</div>

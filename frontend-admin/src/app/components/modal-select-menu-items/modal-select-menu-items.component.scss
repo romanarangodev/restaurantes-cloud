@@ -1,0 +1,11 @@
+ion-list {
+  ion-list-header {
+    padding-bottom: 1rem;
+    ion-label {
+      font-size: var(--font-size-title);
+    }
+  }
+  ion-item {
+    font-size: var(--font-size-title);
+  }
+}

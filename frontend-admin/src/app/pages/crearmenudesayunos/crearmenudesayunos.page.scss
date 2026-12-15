@@ -1,0 +1,79 @@
+ion-segment {
+  --background: var(--app-background);
+  margin: 3px 0px;
+  height: 60px;
+  ion-label {
+    font-size: var(--font-size-medium);
+    color: var(--app-text);
+    p {
+      color: #fff;
+      font-size: var(--font-size-small);
+    }
+  }
+}
+
+ion-segment-button::part(indicator-background) {
+  background: var(--ion-color-secondary);
+}
+
+/* Material Design styles */
+ion-segment-button.md::part(native) {
+  color: #000;
+}
+
+.segment-button-checked.md::part(native) {
+  color: var(--ion-color-secondary);
+}
+
+ion-segment-button.md::part(indicator-background) {
+  height: 4px;
+}
+
+/* iOS styles */
+ion-segment-button.ios::part(native) {
+  color: var(--ion-color-secondary);
+}
+
+.segment-button-checked.ios::part(native) {
+  color: #fff;
+}
+
+ion-segment-button.ios::part(indicator-background) {
+  border-radius: 5px;
+}
+
+ion-segment-button.ios.segment-button-checked ion-label,
+ion-segment-button.ios.segment-button-checked ion-label p {
+  color: #fff;
+}
+
+ion-segment-view {
+  height: 100%;
+}
+
+.centrado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vertical-items {
+  display: flex;
+  flex-direction: column;
+}
+
+ion-segment-content {
+  display: flex;
+  flex-direction: column;
+  //align-items: center;
+  //justify-content: center;
+}
+ion-segment-content:nth-of-type(1) {
+  background: var(--app-background);
+}
+ion-segment-content:nth-of-type(2) {
+  background: var(--app-background);
+}
+ion-segment-content:nth-of-type(3) {
+  background: var(--app-background);
+}

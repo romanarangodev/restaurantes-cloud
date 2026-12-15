@@ -1,0 +1,193 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+@use "./theme/fonts.scss";
+
+/* Importa la fuente de Google */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+/*@import '@ionic/angular/css/palettes/dark.system.css';*/
+
+/* Fuente por defecto de toda la aplicación */
+:root {
+  --ion-font-family: "Inter", sans-serif;
+}
+//deprecated
+//@import "./theme/fonts.scss";
+
+// text sizes
+.small {
+  font-size: var(--font-size-small) !important;
+}
+.medium {
+  font-size: var(--font-size-medium) !important;
+}
+.text-title {
+  font-size: var(--font-size-title) !important;
+}
+.large {
+  font-size: var(--font-size-large) !important;
+}
+.xlarge {
+  font-size: var(--font-size-x-large) !important;
+}
+
+// font-weight
+.text-weight-500 {
+  font-weight: 500;
+}
+
+ion-content {
+  --background: var(app-background);
+  ion-item {
+    --background: var(--ion-color-tertiary);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    backdrop-filter: blur(10px); /* Background blur effect */
+    -webkit-backdrop-filter: blur(10px); /* Safari compatibility */
+    ion-label {
+      font-size: var(--font-size-title);
+      color: var(--app-text);
+    }
+  }
+}
+
+.textoBlanco {
+  color: #fff !important;
+}
+
+.container-segment {
+  padding: 5px 5px;
+}
+
+ion-segment {
+  --background: var(--app-background);
+  margin: 3px 0px;
+  height: 60px;
+  ion-label {
+    font-size: var(--font-size-medium);
+    color: var(--app-text);
+    p {
+      color: #fff;
+      font-size: var(--font-size-small);
+    }
+  }
+}
+
+ion-segment-button::part(indicator-background) {
+  background: var(--ion-color-secondary);
+}
+
+/* Material Design styles */
+ion-segment-button.md::part(native) {
+  color: #000;
+}
+
+.segment-button-checked.md::part(native) {
+  color: var(--ion-color-secondary);
+}
+
+ion-segment-button.md::part(indicator-background) {
+  height: 4px;
+}
+
+/* iOS styles */
+ion-segment-button.ios::part(native) {
+  color: var(--ion-color-secondary);
+}
+
+.segment-button-checked.ios::part(native) {
+  color: #fff;
+}
+
+ion-segment-button.ios::part(indicator-background) {
+  border-radius: 5px;
+}
+
+// indicadores de las opciones del menu
+
+.unread-indicator {
+  background: var(--ion-color-primary);
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 100%;
+
+  position: absolute;
+
+  inset-inline-start: 12px;
+  top: 12px;
+}
+
+.unread-indicator2 {
+  background: var(--ion-color-primary);
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 100%;
+
+  position: absolute;
+
+  inset-inline-start: 12px;
+  top: 12px;
+}
+
+.metadata-end-wrapper {
+  position: absolute;
+
+  top: 10px;
+  inset-inline-end: 10px;
+
+  font-size: 0.8rem;
+
+  display: flex;
+  align-items: center;
+}
+
+ion-label strong {
+  display: block;
+
+  max-width: calc(100% - 60px);
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+ion-label ion-note {
+  font-size: 0.9rem;
+}

@@ -1,0 +1,59 @@
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: curso_api
+      MYSQL_USER: laravel
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'mysql -h 127.0.0.1 -u laravel -p"$$MYSQL_PASSWORD" -e "SELECT 1" curso_api >/dev/null 2>&1'
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend-api
+    env_file:
+      - .env.compose.local
+    ports:
+      - "127.0.0.1:8081:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  admin:
+    build:
+      context: ./frontend-admin
+      args:
+        BUILD_CONFIGURATION: docker
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - api
+
+  menu:
+    build:
+      context: ./frontend-menu
+      args:
+        BUILD_CONFIGURATION: docker
+    ports:
+      - "127.0.0.1:8082:8080"
+    depends_on:
+      - api
+
+volumes:
+  mysql_data:
+    name: laravel-mysql-data

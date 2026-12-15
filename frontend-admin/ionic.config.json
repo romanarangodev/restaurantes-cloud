@@ -1,0 +1,7 @@
+{
+  "name": "adminRestaurantes",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

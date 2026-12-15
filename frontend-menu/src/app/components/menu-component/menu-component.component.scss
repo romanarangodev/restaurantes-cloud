@@ -1,0 +1,26 @@
+ion-list {
+  border-radius: 10px 10px 10px 10px !important;
+  margin-bottom: 15px;
+  border: 0.1px solid #ead8c9;
+  margin-right: 3px;
+  margin-left: 3px;
+
+  box-shadow: 0 5px 18px rgba(100, 60, 30, 0.08);
+
+  ion-item {
+    border-bottom: 0.1px solid #ead8c9;
+    --background: #fffdfa !important;
+    ion-chip {
+      font-size: 14px;
+      border: 0.1px solid #ead8c9;
+    }
+  }
+  ion-item:last-child {
+    border-bottom: none;
+  }
+}
+
+.titulo-menu {
+  font-family: "GreatVibes";
+  font-size: 39px !important;
+}

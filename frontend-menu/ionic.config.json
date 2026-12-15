@@ -1,0 +1,7 @@
+{
+  "name": "menuRealtime",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

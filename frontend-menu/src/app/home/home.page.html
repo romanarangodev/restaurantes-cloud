@@ -1,0 +1,112 @@
+<!-- <ion-header [translucent]="true">
+  <ion-toolbar color="tertiary">
+    <ion-title> LOS FAROLES </ion-title>
+
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon
+          color="secondary"
+          slot="icon-only"
+          name="fast-food-outline"
+        ></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header> -->
+
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <!-- <div class="bg"></div> -->
+    <ion-item lines="none">
+      <ion-avatar slot="start">
+        <img src="assets/imgs/tulogo.jpg" alt="" />
+      </ion-avatar>
+      <ion-label>
+        {{ profile.name }}
+        <p>
+          <ion-text> {{ profile.email }} </ion-text>
+        </p>
+      </ion-label>
+      <!-- <ion-icon slot="end" name="fast-food-outline"></ion-icon> -->
+    </ion-item>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding-vertical">
+  <ion-row>
+    <ion-col
+      sizeXs="12"
+      sizeSm="12"
+      sizeMd="10"
+      pushMd="1"
+      sizeLg="8"
+      pushLg="2"
+      sizeXl="8"
+    >
+      @if (loading()) {
+      <div class="ion-text-center">
+        <ion-spinner color="primary" name="circles"></ion-spinner>
+        <p>Cargando menus...</p>
+      </div>
+
+      } @if (error()) {
+      <p>{{ error() }}</p>
+      } @if (allMenus()) {
+      <div class="container-segment">
+        <ion-segment
+          [ngModel]="menuSeleccionado()"
+          (ngModelChange)="menuSeleccionado.set($event)"
+        >
+          @for (menu of allMenus(); track $index) {
+          <ion-segment-button [value]="menu.tipo" layout="icon-start">
+            <ion-label
+              >MENÚ {{menu.tipo.toUpperCase()}}
+              <p>{{menu.horario}}</p>
+            </ion-label>
+          </ion-segment-button>
+          }
+        </ion-segment>
+      </div>
+
+      @for (menu of allMenus(); track $index) { @if (menuSeleccionado() ===
+      menu.tipo) {
+      <app-menu-component [menu]="menu"></app-menu-component>
+      }}
+      <app-banner></app-banner>
+      }
+
+      <!-- <div class="container-segment">
+        <ion-segment
+          [ngModel]="menuSeleccionado()"
+          (ngModelChange)="menuSeleccionado.set($event)"
+        >
+          <ion-segment-button value="desayunos" layout="icon-start">
+            <ion-label
+              >MENÚ DESAYUNOS
+              <p>{{menuDesayunosDelDia().horario}}</p>
+            </ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="comidas" layout="icon-start">
+            <ion-label
+              >MENÚ COMIDAS
+              <p>{{menuComidasDelDia().horario}}</p>
+            </ion-label>
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+
+
+      @if (menuSeleccionado() === 'desayunos') {
+      <app-menu-component [menu]="menuDesayunosDelDia()"></app-menu-component>
+
+
+      } @if (menuSeleccionado() === 'comidas') {
+      <app-menu-component [menu]="menuComidasDelDia()"></app-menu-component>
+
+      } -->
+    </ion-col>
+  </ion-row>
+</ion-content>

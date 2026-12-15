@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button color="medium" (click)="cancel()">Cancelar</ion-button>
+    </ion-buttons>
+    <ion-title>Selecciona</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="confirm()" [strong]="true">Confirmar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      placeholder="elemento a buscar..."
+      (ionInput)="onSearchChange($event)"
+      debounce="800"
+      #searchInput
+      class="srchBar"
+    ></ion-searchbar>
+    <!-- (ionChange)="onSearchChange(buscar.value)" estes es otro evento se necesita darle enter para que cambie -->
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  @if (loading()) {
+    <p>Cargando items...</p>
+  }
+  @if (error()) {
+    <p>{{ error() }}</p>
+  }
+  @if (items()) {
+    <ion-list>
+      <ion-list-header>
+        <ion-label color="primary"
+          >Estas agregando en la sección: {{ seccionSeleccionada }}</ion-label
+        >
+      </ion-list-header>
+      @for (item of items(); track $index) {
+        <ion-item>
+          <ion-checkbox (ionChange)="onTermsChanged($event, item)">
+            <div class="ion-text-wrap">{{ item.nombre }}</div>
+          </ion-checkbox>
+        </ion-item>
+      }
+    </ion-list>
+  }
+</ion-content>

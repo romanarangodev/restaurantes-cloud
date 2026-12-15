@@ -1,0 +1,92 @@
+<ion-header [translucent]="false" color="primary">
+  <ion-toolbar>
+    <ion-title>Elementos</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-searchbar
+      placeholder="elemento a buscar..."
+      (ionInput)="onSearchChange($event)"
+      debounce="800"
+      #searchInput
+      class="srchBar"
+    ></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-margin-top" [fullscreen]="true">
+  <ion-row>
+    <ion-col
+      sizeXs="12"
+      sizeSm="12"
+      sizeMd="6"
+      pushMd="3"
+      sizeLg="6"
+      pushLg="3"
+      sizeXl="6"
+    >
+      @if (loading()) {
+      <div class="ion-text-center">
+        <ion-spinner name="circles"></ion-spinner>
+        <p>Cargando items...</p>
+      </div>
+
+      } @if (error()) {
+      <p>{{ error() }}</p>
+      } @if (items()) {
+      <ion-list #itemList>
+        @for (item of items(); track item.id) {
+        <!-- <ion-list #itemList> -->
+        <ion-item-sliding>
+          <ion-item-options side="start">
+            <ion-item-option
+              color="danger"
+              (click)="quitarItem(item.id)"
+              expandable
+            >
+              <ion-icon slot="icon-only" name="trash"></ion-icon>
+            </ion-item-option>
+          </ion-item-options>
+          <ion-item lines="inset">
+            @if (item.precio && item.precio>0) {
+            <ion-chip slot="end" color="primary"
+              >${{ item.precio | number: ".2" }}</ion-chip
+            >
+            }
+
+            <!-- <div class="unread-indicator-wrapper" slot="start">
+      <div class="unread-indicator2"></div>
+    </div> -->
+            <ion-label
+              >{{ item.nombre }} @if (item.descripcion) {
+              <p>{{ item.descripcion }}</p>
+              }
+            </ion-label>
+          </ion-item>
+          <ion-item-options side="end">
+            <ion-item-option
+              color="warning"
+              (click)="openModalFormEdit(item)"
+              expandable
+            >
+              <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+        <!-- </ion-list> -->
+        }@empty { @if (loading()==false) {
+        <li>Aun no hay Elementos creados.</li>
+        } }
+      </ion-list>
+      }
+    </ion-col>
+  </ion-row>
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="openModalFormCreate()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

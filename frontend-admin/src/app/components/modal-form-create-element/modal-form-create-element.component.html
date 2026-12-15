@@ -1,0 +1,58 @@
+<ion-header [translucent]="false" color="primary">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button color="medium" (click)="cancel()">Cancel</ion-button>
+    </ion-buttons>
+    <ion-title>{{ item ? "Editar" : "Nuevo" }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <form [formGroup]="form">
+    <ion-list class="ion-margin-top">
+      <ion-item lines="none">
+        <ion-input
+          type="text"
+          formControlName="name"
+          label="Nombre elemento"
+          labelPlacement="floating"
+          placeholder="Nombre elemento"
+          errorText="El nombre del elemento no puede ser vacio"
+        ></ion-input>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-textarea
+          formControlName="description"
+          label="Descripción"
+          labelPlacement="floating"
+          placeholder="Descripción"
+        ></ion-textarea>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-input
+          type="number"
+          formControlName="price"
+          label="Precio"
+          labelPlacement="floating"
+          placeholder="Precio"
+        ></ion-input>
+      </ion-item>
+    </ion-list>
+    @if (!isCreating()) {
+      <ion-button (click)="confirm()" class="ion-margin" expand="block">
+        {{ item ? "Editar elemento" : "Crear elemento" }}
+      </ion-button>
+    } @else {
+      <ion-button class="ion-margin" expand="block">
+        <ion-spinner name="crescent"></ion-spinner>
+      </ion-button>
+    }
+    @if (error()) {
+      <div class="ion-padding error">
+        <p class="ion-text-center">
+          <ion-text color="danger"> {{ error() }}</ion-text>
+        </p>
+      </div>
+    }
+  </form>
+</ion-content>
