@@ -9,12 +9,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     unzip \
     libonig-dev \
     libzip-dev \
+    libicu-dev \
     && docker-php-ext-install \
     mbstring \
     pdo_mysql \
     bcmath \
     zip \
     opcache \
+    intl \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
@@ -37,12 +39,14 @@ WORKDIR /var/www/html
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libonig-dev \
     libzip-dev \
+    libicu-dev \
     && docker-php-ext-install \
     mbstring \
     pdo_mysql \
     bcmath \
     zip \
     opcache \
+    intl \
     && rm -rf /var/lib/apt/lists/*
 
 # Habilitar mod_rewrite
@@ -68,3 +72,4 @@ RUN chown -R www-data:www-data \
 EXPOSE 8080
 
 CMD ["apache2-foreground"]
+
