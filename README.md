@@ -26,7 +26,27 @@ Restaurants Cloud consists of two independent web applications connected to a sh
 | Cloud infrastructure | Google Cloud Run, Cloud SQL, Artifact Registry, Secret Manager |
 
 ## Architecture
+### Cloud Architecture Diagram
 
+```mermaid
+
+flowchart TB
+    U["Clientes"] --> FM["Frontend Menu<br/>Angular + Ionic<br/>Cloud Run público"]
+    A["Administrador autorizado"] --> IAM["Proxy local autenticado<br/>Google Cloud IAM"]
+    IAM --> FA["Frontend Admin<br/>Angular + Ionic<br/>Cloud Run privado"]
+
+    FM -->|"Node.js proxy<br/>ID Token"| API["Laravel 12 REST API<br/>Cloud Run privado"]
+    FA -->|"Node.js proxy<br/>ID Token"| API
+
+    API <-->|"Consultas SQL"| DB[("Cloud SQL<br/>MySQL 8.4")]
+    API -->|"Evento menu.updated"| P["Pusher Channels"]
+    P -->|"WebSocket"| FM
+
+    SM["Secret Manager"] -.->|"Credenciales"| API
+    AR["Artifact Registry"] -.->|"Imágenes Docker"| FM
+    AR -.->|"Imágenes Docker"| FA
+    AR -.->|"Imágenes Docker"| API
+```
 ### Local Development
 
 ```text
@@ -233,6 +253,34 @@ Detailed deployment instructions and supporting screenshots will be added to `do
 - [ ] Database demo seeders in the repository
 - [ ] Cloud architecture diagram
 - [ ] Deployment screenshots and documentation
+
+## Deployment Screenshots
+
+The following screenshots document the successful deployment and validation of Restaurants Cloud on Google Cloud Platform.
+
+### Cloud Run Services
+
+Three independent services deployed on Google Cloud Run: Laravel API, Angular administration dashboard, and Angular digital menu.
+
+![Cloud Run Services](docs/capturas/cloud-run-services.png)
+
+### Cloud SQL Database
+
+Managed Cloud SQL for MySQL 8.4 instance used by the Laravel backend.
+
+![Cloud SQL Instance](docs/capturas/cloud-sql-instance.png)
+
+### Digital Menu
+
+Customer-facing Ionic/Angular application running on Cloud Run and retrieving menu data from Cloud SQL.
+
+![Digital Menu](docs/capturas/frontend-menu.png)
+
+### Administration Dashboard
+
+Private Ionic/Angular administration application running on Cloud Run and accessed through an authenticated proxy.
+
+![Administration Dashboard](docs/capturas/frontend-admin.png)
 
 ## License
 
