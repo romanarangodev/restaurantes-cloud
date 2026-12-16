@@ -20,7 +20,7 @@ Restaurants Cloud consists of two independent web applications connected to a sh
 |---|---|
 | Frontend | Ionic 8, Angular 20, TypeScript |
 | Backend | Laravel 12, PHP 8.3, Apache |
-| Database | MySQL 8.0 |
+| Database | MySQL 8 (local), Cloud SQL for MySQL 8.4 (Google Cloud) |
 | Real-time messaging | Pusher, Laravel Echo |
 | Containers | Docker, Docker Compose, Nginx |
 | Cloud infrastructure | Google Cloud Run, Cloud SQL, Artifact Registry, Secret Manager |
@@ -46,16 +46,37 @@ Both Angular applications communicate with the Laravel API over HTTP. When a men
 
 ### Google Cloud Deployment
 
-The target cloud architecture uses:
+The application has been successfully deployed and validated on Google Cloud Platform.
 
-- Cloud Run for the two Angular applications and Laravel API.
-- Cloud SQL for the managed MySQL database.
-- Artifact Registry for container images.
-- Secret Manager for application credentials.
-- Pusher for real-time messaging.
+The cloud architecture consists of three independent Cloud Run services:
 
-**Deployment status:** The complete application has been validated locally with Docker Compose. The Laravel container image has been published to Artifact Registry. Deployment of the running services to Google Cloud is pending.
+- **frontend-menu:** Public Ionic/Angular application that displays restaurant menus and receives real-time updates.
+- **frontend-admin:** Private Ionic/Angular administration application accessed through authenticated Cloud Run requests.
+- **laravel-api:** Private Laravel 12 REST API responsible for database operations and event broadcasting.
 
+Both frontend containers use a Node.js server that authenticates requests to the private Laravel API using Google Cloud IAM identity tokens.
+
+The backend connects to a managed **Cloud SQL for MySQL 8.4** instance.
+
+Additional infrastructure includes:
+
+- **Artifact Registry:** Stores the Docker images.
+- **Secret Manager:** Protects database and Pusher credentials.
+- **IAM and service accounts:** Restrict communication between services.
+- **Pusher Channels:** Delivers real-time events to connected digital menus.
+
+### Deployment Validation
+
+The following functionality has been successfully verified in Google Cloud:
+
+- Deployment of all three containerized services to Cloud Run.
+- Connection between Laravel and Cloud SQL.
+- Retrieval of restaurant menus from the managed database.
+- Authenticated communication between frontend services and the private API.
+- Administrative access through an authenticated local Cloud Run proxy.
+- Real-time menu updates using Laravel broadcasting, Pusher Channels, and Laravel Echo.
+
+The deployment was performed as a temporary technical demonstration rather than a production-ready public service.
 ## Repository Structure
 
 ```text
@@ -155,29 +176,61 @@ The following functionality has been successfully tested:
 
 ## Security Considerations
 
-This repository is intended as a technical demonstration.
+This project is a technical demonstration designed to validate a containerized, cloud-based architecture. It is not intended to be deployed as a production-ready restaurant management platform.
 
-The current administrative interface does not implement access control for menu management. It must not be deployed as an unrestricted public administration system in production.
+### Implemented Security Measures
 
-Private environment files, database backups, credentials, and application secrets must never be committed to the repository.
+- **Private backend:** The Laravel API is deployed as a private Cloud Run service, protected by Google Cloud IAM.
+- **Private administration application:** The Angular administration service requires authenticated access through Cloud Run IAM.
+- **Service-to-service authentication:** Both frontend services use dedicated service accounts and Google-issued identity tokens to invoke the private Laravel API.
+- **Restricted public API proxy:** The public digital menu only forwards approved read-only menu requests to Laravel.
+- **Secret management:** Sensitive credentials are stored in Google Secret Manager rather than embedded in container images or committed to Git.
+- **Database permissions:** The Laravel runtime uses a database account with restricted privileges.
+- **Encrypted communication:** Cloud Run endpoints use HTTPS, and Pusher connections use TLS.
 
-A production deployment should implement authentication, authorization, restricted CORS origins, secure secret management, and appropriate database access controls.
+### Current Limitations
+
+The administration application does not implement its own user authentication and role-based authorization system.
+
+Although the administration service is protected by Cloud Run IAM, additional application-level authentication and authorization would be required before making the platform available to restaurant staff or external customers.
+
+The project also requires additional production hardening, including automated testing, operational monitoring, backup policies, and a comprehensive security review.
+
+### Repository Security
+
+Private environment files, database backups, passwords, access tokens, and application secrets must never be committed to the repository.
+
+The frontend uses a placeholder for the Pusher application key in the published source code. A valid Pusher application key must be supplied when building a functional deployment.
 
 ## Cloud Deployment
 
-Detailed instructions will be provided in `docs/despliegue-gcp.md` after the cloud deployment has been completed and verified.
+The application has been successfully deployed and tested on Google Cloud Platform.
 
-The planned deployment includes Cloud Run, Cloud SQL, Artifact Registry, and Secret Manager.
+The deployment uses three independent Cloud Run services, a managed Cloud SQL for MySQL 8.4 database, Artifact Registry, Secret Manager, and IAM-based service authentication.
+
+The public digital menu communicates with the private Laravel API through a restricted Node.js proxy. The administration application also uses an authenticated proxy and remains protected by Cloud Run IAM.
+
+Real-time updates have been verified using Laravel broadcasting, Pusher Channels, and Laravel Echo.
+
+The infrastructure was deployed as a temporary technical demonstration to validate a cloud-native architecture.
+
+Detailed deployment instructions and supporting screenshots will be added to `docs/despliegue-gcp.md`.
 
 ## Project Status
 
 - [x] Local containerization
 - [x] Docker Compose integration
-- [x] MySQL integration
+- [x] Local MySQL integration
 - [x] Real-time Pusher updates
-- [x] Laravel image published to Artifact Registry
-- [ ] Complete Google Cloud deployment
-- [ ] Database demo seeders
+- [x] Docker images published to Artifact Registry
+- [x] Laravel API deployed to Cloud Run
+- [x] Angular administration application deployed to Cloud Run
+- [x] Angular digital menu deployed to Cloud Run
+- [x] Cloud SQL for MySQL 8.4 integration
+- [x] IAM-based service-to-service authentication
+- [x] Secret Manager integration
+- [x] End-to-end real-time updates validated on Google Cloud
+- [ ] Database demo seeders in the repository
 - [ ] Cloud architecture diagram
 - [ ] Deployment screenshots and documentation
 
