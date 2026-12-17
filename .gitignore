@@ -39,3 +39,6 @@ coverage/
 # Claves y certificados privados
 *.pem
 *.key
+
+# Archivos ZIP de compilación
+www.zip
